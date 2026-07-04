@@ -1,0 +1,23 @@
+[project]
+name = "annotation-images"
+version = "0.1.0"
+description = "Service d'annotation d'images multi-labels (Streamlit) avec exports COCO / YOLO / Pascal VOC / CSV"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit>=1.40",
+    "streamlit-drawable-canvas-fix>=0.9.8",
+    "pillow>=10.0",
+    "pandas>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

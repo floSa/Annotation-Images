@@ -1,0 +1,31 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Données utilisateur (images, annotations, labels) — retirer ces lignes
+# si vous souhaitez versionner votre dataset avec le projet
+data/images/*
+data/annotations/*
+data/labels.json
+!data/images/.gitkeep
+!data/annotations/.gitkeep
+
+# Exports générés
+*.zip
+
+# Streamlit
+.streamlit/
+
+# Outillage local / IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
