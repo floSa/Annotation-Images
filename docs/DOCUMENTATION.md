@@ -91,6 +91,35 @@ Le pipeline ([geometry.py](../annotator/geometry.py)) :
 | Pascal VOC | `voc/*.xml` | bbox entières par image | pipelines VOC historiques |
 | CSV | `annotations.csv` | 1 ligne / annotation, points en JSON | pandas, audits, scripts maison |
 
+## Stack technique
+
+| Composant | Version | Rôle |
+|---|---|---|
+| Python | ≥ 3.12 | Runtime |
+| Streamlit | 1.58.0 (≥ 1.40 requis) | UI web, `session_state`, reruns, `data_editor` |
+| streamlit-drawable-canvas-fix | 0.9.8 | Composant canvas (fabric.js) — dessin et `initial_drawing` |
+| Pillow | 12.3.0 | Ouverture des images, `exif_transpose`, conversion RGB |
+| pandas | 3.0.3 | Tableau d'annotations éditable (réassignation / suppression) |
+| pytest | 9.1.1 (dev) | Tests unitaires géométrie & exports |
+| uv | — | Environnement virtuel et lancement |
+
+Versions résolues d'après [uv.lock](../uv.lock) ; contraintes minimales déclarées dans
+[pyproject.toml](../pyproject.toml). Aucune persistance externe : tout est sur disque
+sous `data/` (voir [README](../README.md#structure-des-données)).
+
+## Limites connues
+
+État actuel assumé (les pistes détaillées sont dans les *Axes d'amélioration* ci-dessous).
+
+| Aspect | Limite actuelle | Piste |
+|---|---|---|
+| Palette de labels | **20 couleurs** (`storage.PALETTE`) ; au-delà de 20 labels, `next_color` recycle une teinte → deux labels peuvent partager la même couleur, donc la même identité de forme. | Élargir la palette, ou dissocier identité et couleur. |
+| Cercles & dessins libres | Approximés en polygone à **24 segments** (`geometry.CIRCLE_SEGMENTS`) → légère perte de précision sur les contours courbes ; leur bbox englobante alimente les formats « détection ». | Augmenter `CIRCLE_SEGMENTS` au besoin. |
+| Concurrence | Streamlit est **mono-session** : un seul annotateur à la fois, aucun statut de relecture par image. | Voir Axes n°9. |
+| Grands datasets | `annotated_names()` et `collect_dataset()` relisent tous les JSON de `data/annotations/` à chaque rerun. | Voir Axes n°10. |
+| Collision de noms | `a.jpg` et `a.png` produisent le même `a.txt` à l'export YOLO/VOC (stem partagé). | Voir Axes n°11. |
+| Zoom / pan | Absents du canvas : seul le redimensionnement global (largeur réglable) est possible. | Voir Axes n°4. |
+
 ## Axes d'amélioration
 
 Par ordre de valeur / effort estimé :

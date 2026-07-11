@@ -90,3 +90,23 @@ uv run pytest
 
 Architecture, schémas (Mermaid), choix de conception et axes d'amélioration :
 [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)
+
+| Document | Contenu |
+|---|---|
+| [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) | Architecture, flux, choix de conception, stack, limites, axes d'amélioration |
+
+## Licences & composants
+
+| Composant | Rôle | Licence |
+|---|---|---|
+| [Streamlit](https://streamlit.io) | Interface web (session state, reruns) | Apache-2.0 |
+| [streamlit-drawable-canvas-fix](https://pypi.org/project/streamlit-drawable-canvas-fix/) | Composant canvas d'annotation (fork de `streamlit-drawable-canvas`) | MIT `<à confirmer pour le fork>` |
+| fabric.js | Moteur de dessin embarqué dans le composant canvas | MIT |
+| Pillow | Ouverture / normalisation des images (EXIF, RGB) | HPND (type MIT) |
+| pandas | Tableau d'annotations éditable | BSD-3-Clause |
+| pytest | Tests unitaires (dépendance de dev) | MIT |
+| uv | Gestion d'environnement et lancement | Apache-2.0 / MIT |
+| **Ce projet** | Code applicatif | MIT — Copyright (c) 2026 floSa |
+
+> Le dépôt n'inclut pas encore de fichier `LICENSE`. `<à confirmer>` : ajouter un
+> `LICENSE` MIT au nom de floSa pour rendre la licence du code explicite.
