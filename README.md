@@ -1,6 +1,12 @@
 # Annotation d'images
 
-Service d'annotation d'images en local, construit avec [Streamlit](https://streamlit.io) et
+**Service local d'annotation d'images multi-labels (Streamlit) qui produit directement des datasets prêts pour l'entraînement — exports COCO, YOLO, Pascal VOC et CSV.**
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![uv](https://img.shields.io/badge/uv-package_manager-DE5FE9?logo=uv&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.58-FF4B4B?logo=streamlit&logoColor=white)
+
+Construit avec [Streamlit](https://streamlit.io) et
 [streamlit-drawable-canvas-fix](https://pypi.org/project/streamlit-drawable-canvas-fix/).
 Pensé pour produire directement des datasets exploitables par un entraînement de
 deep learning (détection d'objets, segmentation).
@@ -54,8 +60,8 @@ Puis ouvrir http://localhost:8501.
    - *Dessin libre* : contour à main levée
    - *Déplacer / modifier* : sélectionner une forme pour l'ajuster
    - La barre d'outils sous le canvas permet d'annuler / rétablir / tout effacer
-4. **Naviguer** entre les images (boutons ⬅️ ➡️ ou liste) — la sauvegarde est automatique,
-   les images annotées sont cochées ✅.
+4. **Naviguer** entre les images (boutons *Précédente* / *Suivante* ou liste) — la
+   sauvegarde est automatique, les images déjà annotées sont signalées dans la liste.
 5. **Exporter** : choisir les formats, générer, télécharger le ZIP.
 
 ## Structure des données
