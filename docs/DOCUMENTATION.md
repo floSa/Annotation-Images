@@ -96,10 +96,10 @@ Le pipeline ([geometry.py](../annotator/geometry.py)) :
 | Composant | Version | Rôle |
 |---|---|---|
 | Python | ≥ 3.12 | Runtime |
-| Streamlit | 1.58.0 (≥ 1.40 requis) | UI web, `session_state`, reruns, `data_editor` |
+| Streamlit | 1.60.0 (≥ 1.40 requis) | UI web, `session_state`, reruns, `data_editor` |
 | streamlit-drawable-canvas-fix | 0.9.8 | Composant canvas (fabric.js) — dessin et `initial_drawing` |
 | Pillow | 12.3.0 | Ouverture des images, `exif_transpose`, conversion RGB |
-| pandas | 3.0.3 | Tableau d'annotations éditable (réassignation / suppression) |
+| pandas | 3.0.5 | Tableau d'annotations éditable (réassignation / suppression) |
 | pytest | 9.1.1 (dev) | Tests unitaires géométrie & exports |
 | uv | — | Environnement virtuel et lancement |
 
